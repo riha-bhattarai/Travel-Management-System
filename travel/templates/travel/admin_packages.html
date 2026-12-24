@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,152 +12,327 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
+            background-color: #f4f7f7;
+            color: #222;
         }
+
+        /* MAIN LAYOUT */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
 
         .sidebar {
-            width: 230px;
-            height: 100vh;
-            background: #1f2937;
+            width: 245px;
+            background-color: #173c3a;
+            color: white;
+            padding: 25px 18px;
             position: fixed;
+            height: 100vh;
             left: 0;
             top: 0;
-            padding-top: 25px;
         }
 
-        .sidebar h2 {
-            color: white;
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
             text-align: center;
-            margin-bottom: 30px;
+            line-height: 1.4;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        .sidebar a {
-            display: block;
-            color: white;
-            text-decoration: none;
-            padding: 15px 25px;
+        .logo span {
+            color: #f5a623;
         }
 
-        .sidebar a:hover,
-        .sidebar .active {
-            background: #374151;
-        }
+        /* MENU */
 
-        .logout {
+        .menu {
             margin-top: 30px;
         }
 
-        .main {
-            margin-left: 230px;
-            padding: 30px;
+        .menu a {
+            display: block;
+            color: #dce8e7;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
         }
+
+        .menu a:hover,
+        .menu a.active {
+            background-color: #176f68;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 35px;
+        }
+
+        /* HEADER */
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
+            gap: 20px;
+            margin-bottom: 30px;
         }
 
         .header h1 {
-            margin: 0;
+            font-size: 30px;
+            color: #173c3a;
         }
 
+        /* ADD PACKAGE BUTTON */
+
         .add-btn {
-            background: #2563eb;
+            background-color: #176f68;
             color: white;
             padding: 12px 18px;
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: 7px;
+            font-size: 14px;
             font-weight: bold;
+            white-space: nowrap;
+            transition: 0.3s;
         }
 
         .add-btn:hover {
-            background: #1d4ed8;
+            background-color: #124f4a;
+        }
+
+        /* PACKAGE SECTION */
+
+        .package-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            color: #173c3a;
+            font-size: 21px;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
-            background: white;
             border-collapse: collapse;
-        }
-
-        th,
-        td {
-            padding: 14px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
+            background-color: white;
         }
 
         th {
-            background: #e5e7eb;
+            background-color: #f4f7f7;
+            color: #555;
+            text-align: left;
+            padding: 13px;
+            font-size: 13px;
+            white-space: nowrap;
         }
 
-        .delete-btn {
-            background: #dc2626;
-            color: white;
-            padding: 8px 12px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+        td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background-color: #fafcfc;
+        }
+
+        .package-name {
             font-weight: bold;
+            color: #173c3a;
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-btn {
+            background-color: #fde8e8;
+            color: #c0392b;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.3s;
         }
 
         .delete-btn:hover {
-            background: #b91c1c;
+            background-color: #c0392b;
+            color: white;
         }
+
+        /* EMPTY STATE */
 
         .empty {
             text-align: center;
             padding: 30px;
+            color: #888;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .content {
+                padding: 25px;
+            }
+
+            .package-section {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .content {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .dashboard {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .menu {
+                margin-top: 20px;
+            }
+
+            .menu a {
+                display: inline-block;
+                margin-right: 5px;
+                padding: 11px 12px;
+            }
+
+            .logout {
+                margin-top: 15px;
+                padding-top: 15px;
+            }
+
+            .content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .package-section {
+                padding: 15px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="sidebar">
+<div class="dashboard">
 
-        <h2>Admin Panel</h2>
+    <!-- SIDEBAR -->
 
-        <a href="{% url 'admin_dashboard' %}">
-            📊 Dashboard
-        </a>
+    <aside class="sidebar">
 
-        <a href="{% url 'admin_users' %}">
-            👥 Users
-        </a>
-
-        <a href="{% url 'admin_packages' %}" class="active">
-            🧳 Packages
-        </a>
-
-        <a href="{% url 'admin_bookings' %}">
-            📋 Bookings
-        </a>
-
-        <a href="{% url 'admin_payments' %}">
-            💳 Payments
-        </a>
-
-        <a href="{% url 'admin_reports' %}">
-            📊 Reports
-        </a>
-
-        <div class="logout">
-            <a href="{% url 'logout' %}">
-                🚪 Logout
-            </a>
+        <div class="logo">
+            ✈ PS Travel<br>
+            <span>Point Tours</span>
         </div>
 
-    </div>
+        <div class="menu">
 
+            <a href="{% url 'admin_dashboard' %}">
+                📊 Dashboard
+            </a>
 
-    <div class="main">
+            <a href="{% url 'admin_users' %}">
+                👥 Users
+            </a>
+
+            <a href="{% url 'admin_packages' %}" class="active">
+                🧳 Packages
+            </a>
+
+            <a href="{% url 'admin_bookings' %}">
+                📋 Bookings
+            </a>
+
+            <a href="{% url 'admin_payments' %}">
+                💳 Payments
+            </a>
+
+            <a href="{% url 'admin_reports' %}">
+                📊 Reports
+            </a>
+
+            <div class="logout">
+                <a href="{% url 'logout' %}">
+                    🚪 Logout
+                </a>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content">
 
         <div class="header">
 
@@ -168,73 +344,101 @@
 
         </div>
 
+        <!-- PACKAGE TABLE -->
 
-        <table>
+        <div class="package-section">
 
-            <thead>
-                <tr>
-                    <th>Package Name</th>
-                    <th>Destination</th>
-                    <th>Duration</th>
-                    <th>Price</th>
-                    <th>Available Seats</th>
-                    <th>Start Date</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+            <div class="section-header">
+                <h2>All Packages</h2>
+            </div>
 
+            <div class="table-container">
 
-            <tbody>
+                <table>
 
-                {% for package in packages %}
+                    <thead>
+                        <tr>
+                            <th>Package Name</th>
+                            <th>Destination</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                            <th>Available Seats</th>
+                            <th>Start Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-                <tr>
+                    <tbody>
 
-                    <td>{{ package.package_name }}</td>
+                        {% for package in packages %}
 
-                    <td>{{ package.destination }}</td>
+                        <tr>
 
-                    <td>{{ package.duration }}</td>
+                            <td>
+                                <span class="package-name">
+                                    {{ package.package_name }}
+                                </span>
+                            </td>
 
-                    <td>Rs. {{ package.price }}</td>
+                            <td>
+                                {{ package.destination }}
+                            </td>
 
-                    <td>{{ package.available_seats }}</td>
+                            <td>
+                                {{ package.duration }}
+                            </td>
 
-                    <td>{{ package.start_date }}</td>
+                            <td>
+                                Rs. {{ package.price }}
+                            </td>
 
-                    <td>
+                            <td>
+                                {{ package.available_seats }}
+                            </td>
 
-                        <form method="POST"
-                              action="{% url 'admin_delete_package' package.id %}"
-                              onsubmit="return confirm('Are you sure you want to delete this package?');">
+                            <td>
+                                {{ package.start_date }}
+                            </td>
 
-                            {% csrf_token %}
+                            <td>
 
-                            <button type="submit" class="delete-btn">
-                                🗑️ Delete
-                            </button>
+                                <form method="POST"
+                                      action="{% url 'admin_delete_package' package.id %}"
+                                      onsubmit="return confirm('Are you sure you want to delete this package?');">
 
-                        </form>
+                                    {% csrf_token %}
 
-                    </td>
+                                    <button type="submit" class="delete-btn">
+                                        🗑️ Delete
+                                    </button>
 
-                </tr>
+                                </form>
 
-                {% empty %}
+                            </td>
 
-                <tr>
-                    <td colspan="7" class="empty">
-                        No packages available.
-                    </td>
-                </tr>
+                        </tr>
 
-                {% endfor %}
+                        {% empty %}
 
-            </tbody>
+                        <tr>
+                            <td colspan="7" class="empty">
+                                No packages available.
+                            </td>
+                        </tr>
 
-        </table>
+                        {% endfor %}
 
-    </div>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
 
 </body>
 </html>

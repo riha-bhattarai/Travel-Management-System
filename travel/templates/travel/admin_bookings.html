@@ -18,64 +18,95 @@
         }
 
         body {
-            background: #f4f7f6;
-            color: #263b39;
+            background-color: #f4f7f7;
+            color: #222;
+        }
+
+        /* MAIN LAYOUT */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
         }
 
         /* SIDEBAR */
 
         .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
             width: 245px;
-            height: 100vh;
-            background: #173c3a;
+            background-color: #173c3a;
             color: white;
             padding: 25px 18px;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
         }
 
         .logo {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: bold;
-            margin-bottom: 40px;
             text-align: center;
+            line-height: 1.4;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        .sidebar a {
+        .logo span {
+            color: #f5a623;
+        }
+
+        /* MENU */
+
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu a {
             display: block;
-            color: white;
+            color: #dce8e7;
             text-decoration: none;
             padding: 13px 15px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            font-size: 15px;
+            margin-bottom: 7px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #285b56;
+        .menu a:hover,
+        .menu a.active {
+            background-color: #176f68;
+            color: white;
         }
 
-        /* MAIN */
+        .logout {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+        }
 
-        .main {
+        /* MAIN CONTENT */
+
+        .content {
             margin-left: 245px;
+            width: calc(100% - 245px);
             padding: 35px;
         }
 
-        .top-section {
+        /* HEADER */
+
+        .header {
             margin-bottom: 30px;
         }
 
-        .top-section h1 {
+        .header h1 {
             font-size: 30px;
+            margin-bottom: 8px;
             color: #173c3a;
         }
 
-        .top-section p {
-            color: #6b7d7a;
-            margin-top: 6px;
+        .header p {
+            color: #777;
+            font-size: 15px;
         }
 
         /* STAT CARDS */
@@ -88,14 +119,15 @@
         }
 
         .stat-card {
-            background: white;
-            padding: 22px;
+            background-color: white;
+            padding: 23px;
             border-radius: 12px;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #176f68;
         }
 
         .stat-card span {
-            color: #71817e;
+            color: #777;
             font-size: 14px;
         }
 
@@ -105,18 +137,19 @@
             font-size: 28px;
         }
 
-        /* TABLE CARD */
+        /* TABLE SECTION */
 
         .table-card {
-            background: white;
+            background-color: white;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
         }
 
         .table-title {
             color: #173c3a;
-            font-size: 20px;
+            font-size: 21px;
+            font-weight: bold;
             margin-bottom: 20px;
         }
 
@@ -129,82 +162,67 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 850px;
+            min-width: 750px;
         }
 
         th {
-            background: #173c3a;
-            color: white;
-            padding: 14px;
+            background-color: #f4f7f7;
+            color: #555;
             text-align: left;
+            padding: 13px;
             font-size: 13px;
+            white-space: nowrap;
         }
 
         td {
-            padding: 14px;
-            border-bottom: 1px solid #e5ecea;
+            padding: 14px 13px;
+            border-bottom: 1px solid #eeeeee;
             font-size: 14px;
         }
 
-        tr:hover {
-            background: #f7f9f9;
+        tbody tr:hover {
+            background-color: #fafcfc;
         }
 
         /* STATUS */
 
         .status {
             display: inline-block;
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .confirmed {
-            background: #dff4e8;
-            color: #17633d;
+            background-color: #e5f5ee;
+            color: #16845a;
         }
 
         .pending {
-            background: #fff3cd;
+            background-color: #fff3cd;
             color: #856404;
         }
 
         .other {
-            background: #e9ecef;
+            background-color: #e9ecef;
             color: #495057;
         }
 
-        /* ACTION */
-
-        .action {
-            display: inline-block;
-            background: #1f6f68;
-            color: white;
-            text-decoration: none;
-            padding: 7px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .action:hover {
-            background: #174f4a;
-        }
-
-        /* EMPTY */
+        /* EMPTY STATE */
 
         .empty {
             text-align: center;
-            padding: 35px;
-            color: #71817e;
+            padding: 30px;
+            color: #888;
         }
 
         /* FOOTER */
 
         footer {
             text-align: center;
-            color: #7a8987;
+            color: #888;
             font-size: 13px;
             margin-top: 35px;
             padding: 20px;
@@ -212,7 +230,37 @@
 
         /* RESPONSIVE */
 
-        @media (max-width: 900px) {
+        @media (max-width: 1000px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .content {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .dashboard {
+                display: block;
+            }
 
             .sidebar {
                 position: relative;
@@ -220,13 +268,33 @@
                 height: auto;
             }
 
-            .main {
+            .menu {
+                margin-top: 20px;
+            }
+
+            .menu a {
+                display: inline-block;
+                margin-right: 5px;
+                padding: 11px 12px;
+            }
+
+            .logout {
+                margin-top: 15px;
+                padding-top: 15px;
+            }
+
+            .content {
                 margin-left: 0;
+                width: 100%;
                 padding: 20px;
             }
 
-            .stats {
-                grid-template-columns: 1fr;
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .table-card {
+                padding: 15px;
             }
 
         }
@@ -237,214 +305,206 @@
 
 <body>
 
-<div class="sidebar">
+<div class="dashboard">
 
-    <div class="logo">
-        ✈ PS Travel Point Tours
-    </div>
+    <!-- SIDEBAR -->
 
-    <a href="{% url 'admin_dashboard' %}">
-        📊 Dashboard
-    </a>
+    <aside class="sidebar">
 
-    <a href="{% url 'admin_users' %}">
-        👥 Users
-    </a>
+        <div class="logo">
+            ✈ PS Travel<br>
+            <span>Point Tours</span>
+        </div>
 
-    <a href="/admin/travel/tourpackage/">
-        🧳 Packages
-    </a>
+        <div class="menu">
 
-    <a href="{% url 'admin_bookings' %}" class="active">
-        📋 Bookings
-    </a>
+            <a href="{% url 'admin_dashboard' %}">
+                📊 Dashboard
+            </a>
 
-    <a href="{% url 'admin_payments' %}">
-        💳 Payments
-    </a>
+            <a href="{% url 'admin_users' %}">
+                👥 Users
+            </a>
 
-    <a href="{% url 'admin_reports' %}">
-        📊 Reports
-    </a>
+            <a href="{% url 'admin_packages' %}">
+                🧳 Packages
+            </a>
 
-    <a href="{% url 'logout' %}">
-        🚪 Logout
-    </a>
+            <a href="{% url 'admin_bookings' %}" class="active">
+                📋 Bookings
+            </a>
 
-</div>
+            <a href="{% url 'admin_payments' %}">
+                💳 Payments
+            </a>
 
+            <a href="{% url 'admin_reports' %}">
+                📊 Reports
+            </a>
 
-<div class="main">
+            <div class="logout">
 
-    <div class="top-section">
+                <a href="{% url 'logout' %}">
+                    🚪 Logout
+                </a>
 
-        <h1>
-            Booking Management
-        </h1>
-
-        <p>
-            View and manage all customer bookings.
-        </p>
-
-    </div>
-
-
-    <!-- STATISTICS -->
-
-    <div class="stats">
-
-        <div class="stat-card">
-
-            <span>
-                Total Bookings
-            </span>
-
-            <h2>
-                {{ total_bookings }}
-            </h2>
+            </div>
 
         </div>
 
+    </aside>
 
-        <div class="stat-card">
+    <!-- MAIN CONTENT -->
 
-            <span>
-                Pending Bookings
-            </span>
+    <main class="content">
 
-            <h2>
-                {{ pending_bookings }}
-            </h2>
+        <div class="header">
 
-        </div>
+            <h1>Booking Management</h1>
 
-
-        <div class="stat-card">
-
-            <span>
-                Confirmed Bookings
-            </span>
-
-            <h2>
-                {{ confirmed_bookings }}
-            </h2>
+            <p>
+                View and manage all customer bookings.
+            </p>
 
         </div>
 
-    </div>
+        <!-- STATISTICS -->
 
-    <div class="table-card">
+        <div class="stats">
 
-        <div class="table-title">
-            All Bookings
-        </div>
+            <div class="stat-card">
 
+                <span>Total Bookings</span>
 
-        <div class="table-container">
+                <h2>{{ total_bookings }}</h2>
 
-            <table>
+            </div>
 
-                <thead>
+            <div class="stat-card">
 
-                    <tr>
+                <span>Pending Bookings</span>
 
-                        <th>Customer</th>
+                <h2>{{ pending_bookings }}</h2>
 
-                        <th>Package</th>
+            </div>
 
-                        <th>People</th>
+            <div class="stat-card">
 
-                        <th>Booking Date</th>
+                <span>Confirmed Bookings</span>
 
-                        <th>Transport</th>
+                <h2>{{ confirmed_bookings }}</h2>
 
-                        <th>Status</th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                    {% for booking in bookings %}
-
-                    <tr>
-
-                        <td>
-                            {{ booking.customer_name }}
-                        </td>
-
-                        <td>
-                            {{ booking.tour_package.package_name }}
-                        </td>
-
-                        <td>
-                            {{ booking.number_of_people }}
-                        </td>
-
-                        <td>
-                            {{ booking.booking_date|date:"M d, Y" }}
-                        </td>
-
-                        <td>
-                            {{ booking.transportation_upgrade }}
-                        </td>
-
-                        <td>
-
-                            {% if booking.status == "Confirmed" %}
-
-                                <span class="status confirmed">
-                                    Confirmed
-                                </span>
-
-                            {% elif booking.status == "Pending" %}
-
-                                <span class="status pending">
-                                    Pending
-                                </span>
-
-                            {% else %}
-
-                                <span class="status other">
-                                    {{ booking.status }}
-                                </span>
-
-                            {% endif %}
-
-                        </td>
-
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-
-                        <td colspan="6" class="empty">
-                            No bookings found.
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
+            </div>
 
         </div>
 
-    </div>
+        <!-- BOOKINGS TABLE -->
 
+        <div class="table-card">
 
-    <footer>
-        © 2026 PS Travel Point Tours. All Rights Reserved.
-    </footer>
+            <div class="table-title">
+                All Bookings
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Customer</th>
+                            <th>Package</th>
+                            <th>People</th>
+                            <th>Booking Date</th>
+                            <th>Transport</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+
+                            <td>
+                                {{ booking.customer_name }}
+                            </td>
+
+                            <td>
+                                {{ booking.tour_package.package_name }}
+                            </td>
+
+                            <td>
+                                {{ booking.number_of_people }}
+                            </td>
+
+                            <td>
+                                {{ booking.booking_date|date:"M d, Y" }}
+                            </td>
+
+                            <td>
+                                {{ booking.transportation_upgrade }}
+                            </td>
+
+                            <td>
+
+                                {% if booking.status == "Confirmed" %}
+
+                                    <span class="status confirmed">
+                                        Confirmed
+                                    </span>
+
+                                {% elif booking.status == "Pending" %}
+
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status other">
+                                        {{ booking.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty">
+                                No bookings found.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 PS Travel Point Tours. All Rights Reserved.
+        </footer>
+
+    </main>
 
 </div>
 
 </body>
 
 </html>
-

@@ -4,7 +4,6 @@
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Payment Management - PS Travel Point Tours</title>
@@ -19,106 +18,147 @@
         }
 
         body {
-            background: #f4f7f6;
-            color: #263b39;
+            background-color: #f4f7f7;
+            color: #222;
+        }
+
+        /* MAIN LAYOUT */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
         }
 
         /* SIDEBAR */
 
         .sidebar {
+            width: 245px;
+            background-color: #173c3a;
+            color: white;
+            padding: 25px 18px;
             position: fixed;
+            height: 100vh;
             left: 0;
             top: 0;
-            width: 240px;
-            height: 100vh;
-            background: #173c3a;
-            color: white;
-            padding: 25px 15px;
         }
 
         .logo {
-            font-size: 19px;
+            font-size: 21px;
             font-weight: bold;
             text-align: center;
-            margin-bottom: 35px;
+            line-height: 1.4;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        .nav a {
+        .logo span {
+            color: #f5a623;
+        }
+
+        /* MENU */
+
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu a {
             display: block;
-            color: white;
+            color: #dce8e7;
             text-decoration: none;
             padding: 13px 15px;
             margin-bottom: 7px;
-            border-radius: 8px;
+            border-radius: 7px;
             font-size: 14px;
+            transition: 0.3s;
         }
 
-        .nav a:hover {
-            background: #245650;
+        .menu a:hover,
+        .menu a.active {
+            background-color: #176f68;
+            color: white;
         }
 
-        .nav .active {
-            background: #1f6f68;
+        .logout {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
         }
 
-        /* MAIN */
+        /* MAIN CONTENT */
 
-        .main {
-            margin-left: 240px;
+        .content {
+            margin-left: 245px;
+            width: calc(100% - 245px);
             padding: 35px;
         }
 
-        .top-section {
-            margin-bottom: 25px;
+        /* HEADER */
+
+        .header {
+            margin-bottom: 30px;
         }
 
-        .top-section h1 {
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
             color: #173c3a;
-            font-size: 28px;
         }
 
-        /* STATS */
+        .header p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* STATISTICS */
 
         .stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            gap: 20px;
             margin-bottom: 30px;
         }
 
         .stat-card {
-            background: white;
-            padding: 22px;
+            background-color: white;
+            padding: 23px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #176f68;
+            min-width: 0;
         }
 
         .stat-card span {
             display: block;
-            color: #7a8987;
+            color: #777;
             font-size: 13px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .stat-card strong {
             color: #173c3a;
             font-size: 25px;
+            overflow-wrap: anywhere;
         }
 
-        /* TABLE */
+        /* TABLE SECTION */
 
         .table-card {
-            background: white;
+            background-color: white;
             padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
         }
 
         .table-card h2 {
             color: #173c3a;
-            font-size: 20px;
+            font-size: 21px;
             margin-bottom: 20px;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
         }
 
         table {
@@ -128,78 +168,61 @@
         }
 
         th {
-            background: #f0f5f4;
-            color: #173c3a;
+            background-color: #f4f7f7;
+            color: #555;
             text-align: left;
             padding: 13px;
             font-size: 13px;
+            white-space: nowrap;
         }
 
         td {
             padding: 14px 13px;
-            border-bottom: 1px solid #e5ebe9;
-            font-size: 13px;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 14px;
         }
 
-        tr:hover {
-            background: #fafcfc;
+        tbody tr:hover {
+            background-color: #fafcfc;
         }
 
-        /* STATUS */
+        /* PAYMENT STATUS */
 
         .status {
             display: inline-block;
-            padding: 6px 10px;
+            padding: 6px 11px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .paid {
-            background: #dff3e9;
-            color: #24704d;
+            background-color: #e5f5ee;
+            color: #16845a;
         }
 
         .pending {
-            background: #fff1d6;
-            color: #9a6800;
+            background-color: #fff3cd;
+            color: #856404;
         }
 
         .failed {
-            background: #f9dddd;
-            color: #a33a3a;
+            background-color: #fde8e8;
+            color: #c0392b;
         }
 
-        /* ACTION */
-
-        .action {
-            color: #1f6f68;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .action:hover {
-            text-decoration: underline;
-        }
+        /* EMPTY STATE */
 
         .empty {
             text-align: center;
             padding: 30px;
-            color: #7a8987;
+            color: #888;
         }
 
-        /* MOBILE */
+        /* RESPONSIVE */
 
-        @media (max-width: 900px) {
-
-            .sidebar {
-                width: 200px;
-            }
-
-            .main {
-                margin-left: 200px;
-                padding: 25px;
-            }
+        @media (max-width: 1100px) {
 
             .stats {
                 grid-template-columns: repeat(2, 1fr);
@@ -207,7 +230,29 @@
 
         }
 
-        @media (max-width: 650px) {
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .content {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .dashboard {
+                display: block;
+            }
 
             .sidebar {
                 position: relative;
@@ -215,13 +260,37 @@
                 height: auto;
             }
 
-            .main {
+            .menu {
+                margin-top: 20px;
+            }
+
+            .menu a {
+                display: inline-block;
+                margin-right: 5px;
+                padding: 11px 12px;
+            }
+
+            .logout {
+                margin-top: 15px;
+                padding-top: 15px;
+            }
+
+            .content {
                 margin-left: 0;
+                width: 100%;
                 padding: 20px;
             }
 
             .stats {
                 grid-template-columns: 1fr;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
             }
 
         }
@@ -230,239 +299,215 @@
 
 </head>
 
-
 <body>
 
+<div class="dashboard">
 
-<div class="sidebar">
+    <!-- SIDEBAR -->
 
-    <div class="logo">
-        ✈ PS Travel Point Tours
-    </div>
+    <aside class="sidebar">
 
+        <div class="logo">
+            ✈ PS Travel<br>
+            <span>Point Tours</span>
+        </div>
 
-    <div class="nav">
+        <div class="menu">
 
-        <a href="{% url 'admin_dashboard' %}">
-            🏠 Dashboard
-        </a>
+            <a href="{% url 'admin_dashboard' %}">
+                📊 Dashboard
+            </a>
 
-        <a href="{% url 'admin_users' %}">
-            👥 Users
-        </a>
+            <a href="{% url 'admin_users' %}">
+                👥 Users
+            </a>
 
-       <a href="{% url 'admin_packages' %}">
-    🧳 Packages
-           </a>
+            <a href="{% url 'admin_packages' %}">
+                🧳 Packages
+            </a>
 
-        <a href="{% url 'admin_bookings' %}">
-            📋 Bookings
-        </a>
+            <a href="{% url 'admin_bookings' %}">
+                📋 Bookings
+            </a>
 
-        <a href="{% url 'admin_payments' %}" class="active">
-            💳 Payment Management
-        </a>
+            <a href="{% url 'admin_payments' %}" class="active">
+                💳 Payments
+            </a>
 
-        <a href="{% url 'admin_reports' %}">
-            📊 Reports
-        </a>
+            <a href="{% url 'admin_reports' %}">
+                📊 Reports
+            </a>
 
-        <a href="{% url 'logout' %}">
-            🚪 Logout
-        </a>
+            <div class="logout">
 
-    </div>
+                <a href="{% url 'logout' %}">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content">
+
+        <div class="header">
+
+            <h1>Payment Management</h1>
+
+            <p>
+                Track customer payments and total revenue.
+            </p>
+
+        </div>
+
+        <!-- PAYMENT STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <span>Total Payments</span>
+
+                <strong>
+                    {{ total_payments }}
+                </strong>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>Completed Payments</span>
+
+                <strong>
+                    {{ completed_payments }}
+                </strong>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>Pending Payments</span>
+
+                <strong>
+                    {{ pending_payments }}
+                </strong>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>Total Revenue</span>
+
+                <strong>
+                    Rs. {{ total_revenue|floatformat:2 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- PAYMENTS TABLE -->
+
+        <div class="table-card">
+
+            <h2>All Payments</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Customer</th>
+                            <th>Package</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for payment in payments %}
+
+                        <tr>
+
+                            <td>
+                                {{ payment.booking.customer_name }}
+                            </td>
+
+                            <td>
+                                {{ payment.booking.tour_package.package_name }}
+                            </td>
+
+                            <td>
+                                Rs. {{ payment.amount|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                {{ payment.payment_method }}
+                            </td>
+
+                            <td>
+                                {{ payment.payment_date|date:"M d, Y" }}
+                            </td>
+
+                            <td>
+
+                                {% if payment.status == "Paid" %}
+
+                                    <span class="status paid">
+                                        Paid
+                                    </span>
+
+                                {% elif payment.status == "Pending" %}
+
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status failed">
+                                        {{ payment.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty">
+                                No payments found.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
 
 </div>
-
-
-<div class="main">
-
-
-    <div class="top-section">
-
-        <h1>
-            Payment Management
-        </h1>
-
-    </div>
-
-
-    <div class="stats">
-
-
-        <div class="stat-card">
-
-            <span>
-                Total Payments
-            </span>
-
-            <strong>
-                {{ total_payments }}
-            </strong>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <span>
-                Completed Payments
-            </span>
-
-            <strong>
-                {{ completed_payments }}
-            </strong>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <span>
-                Pending Payments
-            </span>
-
-            <strong>
-                {{ pending_payments }}
-            </strong>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <span>
-                Total Revenue
-            </span>
-
-            <strong>
-                Rs. {{ total_revenue|floatformat:2 }}
-            </strong>
-
-        </div>
-
-
-    </div>
-
-    <div class="table-card">
-
-        <h2>
-            All Payments
-        </h2>
-
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>
-                        Customer
-                    </th>
-
-                    <th>
-                        Package
-                    </th>
-
-                    <th>
-                        Amount
-                    </th>
-
-                    <th>
-                        Payment Method
-                    </th>
-
-                    <th>
-                        Payment Date
-                    </th>
-
-                    <th>
-                        Status
-                    </th>
-
-                </tr>
-
-            </thead>
-
-
-            <tbody>
-
-                {% for payment in payments %}
-
-                <tr>
-
-                    <td>
-                        {{ payment.booking.customer_name }}
-                    </td>
-
-                    <td>
-                        {{ payment.booking.tour_package.package_name }}
-                    </td>
-
-                    <td>
-                        Rs. {{ payment.amount|floatformat:2 }}
-                    </td>
-
-                    <td>
-                        {{ payment.payment_method }}
-                    </td>
-
-                    <td>
-                        {{ payment.payment_date|date:"M d, Y" }}
-                    </td>
-
-                    <td>
-
-                        {% if payment.status == "Paid" %}
-
-                            <span class="status paid">
-                                Paid
-                            </span>
-
-                        {% elif payment.status == "Pending" %}
-
-                            <span class="status pending">
-                                Pending
-                            </span>
-
-                        {% else %}
-
-                            <span class="status failed">
-                                {{ payment.status }}
-                            </span>
-
-                        {% endif %}
-
-                    </td>
-
-                </tr>
-
-                {% empty %}
-
-                <tr>
-
-                    <td
-                        colspan="6"
-                        class="empty"
-                    >
-                        No payments found.
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-
-</div>
-
 
 </body>
 

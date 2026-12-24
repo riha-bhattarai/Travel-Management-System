@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,51 +19,83 @@
         }
 
         body {
-            background: #f4f7f6;
-            color: #263b39;
+            background-color: #f4f7f7;
+            color: #222;
+        }
+
+        /* MAIN LAYOUT */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
         }
 
         /* SIDEBAR */
 
         .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
             width: 245px;
-            height: 100vh;
-            background: #173c3a;
+            background-color: #173c3a;
             color: white;
             padding: 25px 18px;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
         }
 
         .logo {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: bold;
-            margin-bottom: 40px;
             text-align: center;
+            line-height: 1.4;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        .sidebar a {
+        .logo span {
+            color: #f5a623;
+        }
+
+        /* MENU */
+
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu a {
             display: block;
-            color: white;
+            color: #dce8e7;
             text-decoration: none;
             padding: 13px 15px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            font-size: 15px;
+            margin-bottom: 7px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #285b56;
+        .menu a:hover,
+        .menu a.active {
+            background-color: #176f68;
+            color: white;
         }
 
-        /* MAIN */
+        .logout {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+        }
+
+        /* MAIN CONTENT */
 
         .main {
             margin-left: 245px;
+            width: calc(100% - 245px);
             padding: 35px;
+            min-width: 0;
         }
+
+        /* HEADER */
 
         .top-section {
             margin-bottom: 30px;
@@ -70,33 +103,36 @@
 
         .top-section h1 {
             font-size: 30px;
+            margin-bottom: 8px;
             color: #173c3a;
         }
 
         .top-section p {
-            color: #6b7d7a;
-            margin-top: 6px;
+            color: #777;
+            font-size: 15px;
         }
 
         /* REPORT CARDS */
 
         .reports {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
 
         .report-card {
-            background: white;
+            background-color: white;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #176f68;
+            min-width: 0;
         }
 
         .report-icon {
             width: 48px;
             height: 48px;
-            background: #e5f2ef;
+            background-color: #e5f2ef;
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -109,54 +145,59 @@
             display: block;
             color: #71817e;
             font-size: 14px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .report-card h2 {
             color: #173c3a;
             font-size: 28px;
+            overflow-wrap: anywhere;
         }
 
         /* REVENUE */
 
         .revenue-card {
-            grid-column: span 3;
-            background: #173c3a;
+            grid-column: 1 / -1;
+            background-color: #173c3a;
             color: white;
             padding: 25px;
-            border-radius: 15px;
+            border-radius: 12px;
             margin-top: 5px;
         }
 
         .revenue-card span {
+            display: block;
             font-size: 14px;
-            opacity: 0.8;
+            opacity: 0.85;
         }
 
         .revenue-card h2 {
             font-size: 32px;
             margin-top: 8px;
+            overflow-wrap: anywhere;
         }
 
         /* BOOKING SUMMARY */
 
         .summary {
-            background: white;
+            background-color: white;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
             margin-top: 25px;
         }
 
         .summary h2 {
             color: #173c3a;
-            font-size: 20px;
+            font-size: 21px;
             margin-bottom: 20px;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            gap: 15px;
             padding: 14px 0;
             border-bottom: 1px solid #e5ecea;
         }
@@ -171,6 +212,7 @@
 
         .summary-row strong {
             color: #173c3a;
+            text-align: right;
         }
 
         /* FOOTER */
@@ -185,16 +227,63 @@
 
         /* RESPONSIVE */
 
-        @media (max-width: 900px) {
+        @media (max-width: 1100px) {
+
+            .reports {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 25px;
+            }
+
+            .top-section h1 {
+                font-size: 26px;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .dashboard {
+                display: block;
+            }
 
             .sidebar {
                 position: relative;
                 width: 100%;
                 height: auto;
+                overflow-y: visible;
+            }
+
+            .menu {
+                margin-top: 20px;
+            }
+
+            .menu a {
+                display: inline-block;
+                margin-right: 5px;
+                padding: 11px 12px;
+            }
+
+            .logout {
+                margin-top: 15px;
+                padding-top: 15px;
             }
 
             .main {
                 margin-left: 0;
+                width: 100%;
                 padding: 20px;
             }
 
@@ -203,7 +292,15 @@
             }
 
             .revenue-card {
-                grid-column: span 1;
+                grid-column: 1 / -1;
+            }
+
+            .summary {
+                padding: 18px;
+            }
+
+            .top-section h1 {
+                font-size: 24px;
             }
 
         }
@@ -214,255 +311,254 @@
 
 <body>
 
+<div class="dashboard">
 
-<div class="sidebar">
+    <!-- SIDEBAR -->
 
-    <div class="logo">
-        ✈ PS Travel Point Tours
-    </div>
+    <aside class="sidebar">
 
-    <a href="{% url 'admin_dashboard' %}">
-        📊 Dashboard
-    </a>
+        <div class="logo">
+            ✈ PS Travel<br>
+            <span>Point Tours</span>
+        </div>
 
-    <a href="{% url 'admin_users' %}">
-        👥 Users
-    </a>
+        <div class="menu">
 
-    <a href="{% url 'admin_packages' %}">
-    🧳 Packages
-         </a>
-    <a href="{% url 'admin_bookings' %}">
-        📋 Bookings
-    </a>
+            <a href="{% url 'admin_dashboard' %}">
+                📊 Dashboard
+            </a>
 
-    <a href="{% url 'admin_payments' %}">
-    💳 Payments
-     </a>
+            <a href="{% url 'admin_users' %}">
+                👥 Users
+            </a>
 
-    <a href="{% url 'admin_reports' %}" class="active">
-        📊 Reports
-    </a>
+            <a href="{% url 'admin_packages' %}">
+                🧳 Packages
+            </a>
 
-    <a href="{% url 'logout' %}">
-        🚪 Logout
-    </a>
+            <a href="{% url 'admin_bookings' %}">
+                📋 Bookings
+            </a>
 
-</div>
+            <a href="{% url 'admin_payments' %}">
+                💳 Payments
+            </a>
 
-<div class="main">
+            <a href="{% url 'admin_reports' %}" class="active">
+                📊 Reports
+            </a>
 
-    <div class="top-section">
+            <div class="logout">
 
-        <h1>
-            Reports
-        </h1>
+                <a href="{% url 'logout' %}">
+                    🚪 Logout
+                </a>
 
-
-    </div>
-
-
-
-    <div class="reports">
-
-
-        <div class="report-card">
-
-            <div class="report-icon">
-                👥
             </div>
 
-            <span>
-                Total Customers
-            </span>
+        </div>
 
-            <h2>
-                {{ total_users }}
-            </h2>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <div class="top-section">
+
+            <h1>Reports</h1>
+
+            <p>
+                Overview of customers, tour bookings, payments, and revenue.
+            </p>
 
         </div>
 
+        <!-- REPORT CARDS -->
 
-        <div class="report-card">
+        <div class="reports">
 
-            <div class="report-icon">
-                🧳
+            <!-- TOTAL CUSTOMERS -->
+
+            <div class="report-card">
+
+                <div class="report-icon">
+                    👥
+                </div>
+
+                <span>Total Customers</span>
+
+                <h2>
+                    {{ total_users }}
+                </h2>
+
             </div>
 
-            <span>
-                Tour Packages
-            </span>
+            <!-- TOUR PACKAGES -->
 
-            <h2>
-                {{ total_packages }}
-            </h2>
+            <div class="report-card">
 
-        </div>
+                <div class="report-icon">
+                    🧳
+                </div>
 
+                <span>Tour Packages</span>
 
-        <div class="report-card">
+                <h2>
+                    {{ total_packages }}
+                </h2>
 
-            <div class="report-icon">
-                📋
             </div>
 
-            <span>
-                Total Bookings
-            </span>
+            <!-- TOTAL BOOKINGS -->
 
-            <h2>
-                {{ total_bookings }}
-            </h2>
+            <div class="report-card">
 
-        </div>
+                <div class="report-icon">
+                    📋
+                </div>
 
+                <span>Total Bookings</span>
 
-        <div class="report-card">
+                <h2>
+                    {{ total_bookings }}
+                </h2>
 
-            <div class="report-icon">
-                ✅
             </div>
 
-            <span>
-                Confirmed Bookings
-            </span>
+            <!-- CONFIRMED BOOKINGS -->
 
-            <h2>
-                {{ confirmed_bookings }}
-            </h2>
+            <div class="report-card">
 
-        </div>
+                <div class="report-icon">
+                    ✅
+                </div>
 
+                <span>Confirmed Bookings</span>
 
-        <div class="report-card">
+                <h2>
+                    {{ confirmed_bookings }}
+                </h2>
 
-            <div class="report-icon">
-                ⏳
             </div>
 
-            <span>
-                Pending Bookings
-            </span>
+            <!-- PENDING BOOKINGS -->
 
-            <h2>
-                {{ pending_bookings }}
-            </h2>
+            <div class="report-card">
 
-        </div>
+                <div class="report-icon">
+                    ⏳
+                </div>
 
+                <span>Pending Bookings</span>
 
-        <div class="report-card">
+                <h2>
+                    {{ pending_bookings }}
+                </h2>
 
-            <div class="report-icon">
-                💳
             </div>
 
-            <span>
-                Completed Payments
-            </span>
+            <!-- COMPLETED PAYMENTS -->
 
-            <h2>
-                {{ total_payments }}
-            </h2>
+            <div class="report-card">
 
-        </div>
+                <div class="report-icon">
+                    💳
+                </div>
 
-        <div class="revenue-card">
+                <span>Completed Payments</span>
 
-            <span>
-                Total Revenue
-            </span>
+                <h2>
+                    {{ total_payments }}
+                </h2>
 
-            <h2>
-                Rs. {{ total_revenue|floatformat:2 }}
-            </h2>
+            </div>
 
-        </div>
+            <!-- TOTAL REVENUE -->
 
+            <div class="revenue-card">
 
-    </div>
+                <span>Total Revenue</span>
 
-    <div class="summary">
+                <h2>
+                    Rs. {{ total_revenue|floatformat:2 }}
+                </h2>
 
-        <h2>
-            Booking Summary
-        </h2>
-
-
-        <div class="summary-row">
-
-            <span>
-                Total Bookings
-            </span>
-
-            <strong>
-                {{ total_bookings }}
-            </strong>
+            </div>
 
         </div>
 
+        <!-- BOOKING SUMMARY -->
 
-        <div class="summary-row">
+        <div class="summary">
 
-            <span>
-                Confirmed Bookings
-            </span>
+            <h2>Booking Summary</h2>
 
-            <strong>
-                {{ confirmed_bookings }}
-            </strong>
+            <div class="summary-row">
+
+                <span>Total Bookings</span>
+
+                <strong>
+                    {{ total_bookings }}
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Confirmed Bookings</span>
+
+                <strong>
+                    {{ confirmed_bookings }}
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Pending Bookings</span>
+
+                <strong>
+                    {{ pending_bookings }}
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Completed Payments</span>
+
+                <strong>
+                    {{ total_payments }}
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Total Revenue</span>
+
+                <strong>
+                    Rs. {{ total_revenue|floatformat:2 }}
+                </strong>
+
+            </div>
 
         </div>
 
+        <!-- FOOTER -->
 
-        <div class="summary-row">
+        <footer>
+            © 2026 PS Travel Point Tours. All Rights Reserved.
+        </footer>
 
-            <span>
-                Pending Bookings
-            </span>
-
-            <strong>
-                {{ pending_bookings }}
-            </strong>
-
-        </div>
-
-
-        <div class="summary-row">
-
-            <span>
-                Completed Payments
-            </span>
-
-            <strong>
-                {{ total_payments }}
-            </strong>
-
-        </div>
-
-
-        <div class="summary-row">
-
-            <span>
-                Total Revenue
-            </span>
-
-            <strong>
-                Rs. {{ total_revenue|floatformat:2 }}
-            </strong>
-
-        </div>
-
-    </div>
-
-
-    <footer>
-        © 2026 PS Travel Point Tours. All Rights Reserved.
-    </footer>
+    </main>
 
 </div>
 
 </body>
 
 </html>
-
+```
